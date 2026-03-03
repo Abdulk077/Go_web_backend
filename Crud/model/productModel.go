@@ -2,7 +2,7 @@ package model
 
 import "time"
 
-type product struct{
+type Product struct{
 	ID uint `json:"id" gorm:"type:INT(10) UNSIGNED NOT NULL AUTO_INCREMENT:primaryKey"`
 	Sku string `json:"Sku"`
 	Name string `json:"Name"`
