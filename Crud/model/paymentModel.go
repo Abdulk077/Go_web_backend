@@ -2,7 +2,7 @@ package model
 import "time"
 
 type Payment struct {
-	Id uint `json:"id"  gorm:type:INT(10) UNSINGED NOT NULL AUTO_INCREMENT:primaryKey"`
+	Id uint32 `json:"id"  gorm:type:"type:int unsigned;not null;primaryKey;autoIncrement"`
 	Name string `json:"name"`
 	Type string `json:"type"`
 	PaymentTypeId int `json:"payment_type_id"`
@@ -12,7 +12,7 @@ type Payment struct {
 
 }
 type PaymentType struct {
-	Id int  `json:"id"  gorm:"type:INT(10) UNSINGED NOT NULL AUTO_INCREMENT:primaryKey"`
+	Id uint32  `json:"id"  gorm:"type:int unsigned;not null;primaryKey;autoIncrement"`
 	Name string `json:"name"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`

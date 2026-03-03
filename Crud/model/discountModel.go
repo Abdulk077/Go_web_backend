@@ -3,7 +3,7 @@ package model
 import "time"
 
 type Discount struct {
-	Id int `json:"id"  gorm:"type:INT(10) UNSINGED NOT NULL AUTO_INCREMENT:primaryKey"`
+	Id uint32 `json:"id"  gorm:"type:int unsigned;not null;primaryKey;autoIncrement"`
 	Qty int `json:"qty"`
 	Type string `json:"type"`
 	Result int `json:"result"`

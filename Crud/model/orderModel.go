@@ -3,7 +3,7 @@ package model
 import "time"
 
 type Order struct {
-	Id             int       `json:"Id" gorm:"type:INT(10) UNSIGNED NOT NULL AUTO_INCREMENT;primaryKey"`
+	Id             uint32       `json:"Id" gorm:"type:int unsigned;not null;primaryKey;autoIncrement"`
 	CashierID      int       `json:"cashierId"`
 	PaymentTypesId int       `json:"paymentTypesId"`
 	TotalPrice     int       `json:"totalPrice"`

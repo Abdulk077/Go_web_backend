@@ -45,6 +45,7 @@ func main() {
 	DB = db
 	fmt.Println("Database connection established successfully!")
 	app.Listen(":3000")
+	AutoMigrate(db)
 }
 
 func AutoMigrate(connection *gorm.DB) {	
