@@ -4,6 +4,7 @@ import (
 	"fmt"
 	db "crud/config"
 	"github.com/gofiber/fiber/v3"
+	routes "crud/routes"
 	//"github.com/joho/godotenv"
 	//"gorm.io/driver/mysql"
 	//"gorm.io/gorm"
@@ -13,6 +14,9 @@ import (
 func main() {
 	// initializing the fiber app
 	app := fiber.New()
+	//app.Use(app)
+	routes.Setup(app)
+
 	app.Get("/:value?", func(c fiber.Ctx) error {
 		return c.Status(200).JSON(fiber.Map{
 			"message": "Hello, World!",
@@ -26,8 +30,8 @@ func main() {
 		})
 	})
 	db.Connect()
-	fmt.Println("Database connection established successfully!")	
-	app.Listen(":3000")
+	fmt.Println("Auto migration takes palce successfully")	
+	app.Listen(":8080")
 
 }
 
